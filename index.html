@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dashboard web app</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section class="login-page">
+      <div class="card">
+        <h2>Sign in</h2>
+        <form action="/" id="loginForm" novalidate>
+          <div class="email-form">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+              required
+            />
+            <div id="emailErr" class="error">invalid email</div>
+          </div>
+          <div class="pass-form">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required />
+            <div id="passErr" class="error">
+              Password must be at least 6 chars
+            </div>
+          </div>
+          <div class="login-btn">
+            <button class="btn" type="submit">Login</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section id="dashboard">
+      <header class="header">
+        <div class="header-info">
+          <div class="brand">nugget tour</div>
+          <button id="logoutBtn" class="btn ghost">Logout</button>
+        </div>
+      </header>
+      <section id="postsSection">
+        <div class="card">
+          <div class="controls">
+            <input
+              id="searchInput"
+              class="search"
+              type="search"
+              placeholder="Search title or body..."
+            />
+            <div class="sort-data">
+              <label class="label-sort" for="sortSelect">Sort</label>
+              <select id="sortSelect">
+                <option value="id:asc">ID ↑</option>
+                <option value="id:desc">ID ↓</option>
+                <option value="title:asc">A→Z</option>
+                <option value="title:desc">Z→A</option>
+              </select>
+            </div>
+            <div class="size-data">
+              <label class="size-label" for="pageSize">Page size</label>
+              <select id="pageSize">
+                <option>5</option>
+                <option selected>10</option>
+                <option>20</option>
+              </select>
+            </div>
+            <div class="new-post-btn">
+              <button id="newPostBtn" class="btn">New Post</button>
+            </div>
+          </div>
+
+          <div id="listContainer">
+            <div id="loadingState" class="flex" style="padding: 18px">
+              <div class="loader"></div>
+              <div class="muted">Loading posts...</div>
+            </div>
+            <div id="errorState" class="empty" style="display: none">Failed to load posts. Please try again</div>
+            <div id="emptyState" class="empty" style="display: none">
+              No posts found.
+            </div>
+            <div id="tableWrap" style="display: none">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-key="id">ID</th>
+                    <th data-key="title">Title</th>
+                    <th>Body</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="postsTbody"></tbody>
+              </table>
+              <div class="navigation">
+                <div class="pagination">
+                  <button id="prevBtn" class="small">Prev</button>
+                  <span id="pageInfo" class="muted small"></span>
+                  <button id="nextBtn" class="small">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="editorSection">
+          <div class="card-edit">
+            <h3 id="editorTitle">Edit Post</h3>
+            <form id="postForm" novalidate="">
+              <div class="form-edit">
+                <div>
+                  <label for="postTitle">Title</label>
+                  <input id="postTitle" name="title" type="text" required="" minlength="3">
+                  <div id="titleErr" class="error" style="display:none"></div>
+                </div>
+                <div>
+                  <label for="postId">ID (read-only)</label>
+                  <input id="postId" type="text" readonly="" placeholder="assigned automatically">
+                </div>
+                <div class="body-edit">
+                  <label for="postBody">Body</label>
+                  <textarea id="postBody" name="body" required="" minlength="10"></textarea>
+                  <div id="bodyErr" class="error" style="display: none;">Body must be at least 10 chars</div>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button id="resetBtn" type="button" class="btn ghost">Reset</button>
+                <button id="cancelBtn" type="button" class="btn ghost">Cancel</button>
+                <button id="saveBtn" type="submit" class="btn">Save</button>
+              </div>
+            </form>
+          </div>
+        </section>
+    </section>
+
+    <script src="main.js"></script>
+  </body>
+</html>
